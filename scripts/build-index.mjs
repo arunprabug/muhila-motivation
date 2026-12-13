@@ -19,19 +19,32 @@ function decodeEntities(str) {
     .replace(/&#39;/g, "'");
 }
 
+function collectHtmlFiles(dir, prefix = "") {
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+  let results = [];
+  for (const entry of entries) {
+    if (entry.name.startsWith("_")) continue;
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results = results.concat(collectHtmlFiles(full, rel));
+    } else if (entry.isFile() && entry.name.endsWith(".html")) {
+      results.push(rel);
+    }
+  }
+  return results;
+}
+
 function buildIndex() {
   if (!fs.existsSync(NOTES_DIR)) {
     fs.writeFileSync(OUT_FILE, "[]\n", "utf8");
     return;
   }
 
-  const files = fs
-    .readdirSync(NOTES_DIR)
-    .filter((f) => f.endsWith(".html") && !f.startsWith("_"))
-    .sort();
+  const files = collectHtmlFiles(NOTES_DIR).sort();
 
   const items = files.map((file) => {
-    const fullPath = path.join(NOTES_DIR, file);
+    const fullPath = path.join(NOTES_DIR, ...file.split("/"));
     const html = fs.readFileSync(fullPath, "utf8");
 
     const title = decodeEntities(
