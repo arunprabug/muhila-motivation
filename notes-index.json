@@ -1,5 +1,18 @@
 [
   {
+    "title": "From Dopamine Traps to Karma Yoga & Mastery",
+    "description": "Connecting the Bhagavad Gita",
+    "date": "2026-12-13",
+    "tags": [
+      "mindset",
+      "neuroscience",
+      "habits",
+      "gita",
+      "mastery"
+    ],
+    "path": "notes/dopamine-dharma-and-mastery.html"
+  },
+  {
     "title": "Welcome & Visual Formatting Guide",
     "description": "How your HTML notes work with mobile-friendly typography, horizontal scrolling, tables, infographics, and Mermaid diagrams.",
     "date": "2026-12-13",
