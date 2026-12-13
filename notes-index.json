@@ -13,6 +13,19 @@
     "path": "notes/dopamine-dharma-and-mastery.html"
   },
   {
+    "title": "Self-Effort, Perseverance, and Divine Grace",
+    "description": "Why dreams require relentless diligence, leonine perseverance, and the balanced union of Self-Effort (Dhanurdhara) and Divine Grace (Yogeshwara).",
+    "date": "2026-12-13",
+    "tags": [
+      "motivation",
+      "diligence",
+      "perseverance",
+      "grace",
+      "gita"
+    ],
+    "path": "notes/self-effort-and-divine-grace.html"
+  },
+  {
     "title": "Welcome & Visual Formatting Guide",
     "description": "How your HTML notes work with mobile-friendly typography, horizontal scrolling, tables, infographics, and Mermaid diagrams.",
     "date": "2026-12-13",
