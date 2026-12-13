@@ -1,0 +1,13 @@
+[
+  {
+    "title": "Welcome & Visual Formatting Guide",
+    "description": "How your HTML notes work with mobile-friendly typography, horizontal scrolling, tables, infographics, and Mermaid diagrams.",
+    "date": "2026-12-13",
+    "tags": [
+      "guide",
+      "mermaid",
+      "formatting"
+    ],
+    "path": "notes/welcome-and-guide.html"
+  }
+]

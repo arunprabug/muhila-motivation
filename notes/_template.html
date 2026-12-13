@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Note Title Here</title>
+  <meta name="description" content="Short summary of this note for the home page card." />
+  <meta name="date" content="2026-12-13" />
+  <meta name="tags" content="tag1, tag2" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="../index.html">&larr; All Notes</a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn-ghost" type="button">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="note-article">
+      <h1>Note Title Here</h1>
+      <div class="note-meta">
+        <span>2026-12-13</span>
+        <span class="tag">tag1</span>
+        <span class="tag">tag2</span>
+      </div>
+
+      <p>Write your note content here. Typography scales cleanly on mobile and laptop.</p>
+
+      <h2>Infographic Cards</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Metric Label</div>
+          <div class="kpi-value">42</div>
+          <div class="kpi-sub">Supporting detail</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Another Metric</div>
+          <div class="kpi-value">95%</div>
+          <div class="kpi-sub">Target achieved</div>
+        </div>
+      </div>
+
+      <h2>Mermaid Diagram</h2>
+      <pre class="mermaid">
+flowchart LR
+  A[Idea] --> B[Draft HTML Note]
+  B --> C[Push to GitHub]
+  C --> D[Read on Mobile &amp; Laptop]
+      </pre>
+
+      <h2>Table (Horizontally Scrollable on Mobile)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Column 1</th>
+            <th>Column 2</th>
+            <th>Column 3</th>
+            <th>Column 4</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Row 1 A</td>
+            <td>Row 1 B</td>
+            <td>Row 1 C</td>
+            <td>Row 1 D</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-tip">
+        <div class="callout-title">Tip</div>
+        Use <code>.callout-info</code>, <code>.callout-tip</code>, or <code>.callout-warn</code> for highlighted takeaways.
+      </div>
+    </article>
+  </main>
+</body>
+</html>

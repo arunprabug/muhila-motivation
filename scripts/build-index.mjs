@@ -1,0 +1,81 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = process.cwd();
+const NOTES_DIR = path.join(ROOT, "notes");
+const OUT_FILE = path.join(ROOT, "notes-index.json");
+
+function extractTag(html, regex, fallback = "") {
+  const match = html.match(regex);
+  return match ? match[1].trim() : fallback;
+}
+
+function decodeEntities(str) {
+  return str
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'");
+}
+
+function buildIndex() {
+  if (!fs.existsSync(NOTES_DIR)) {
+    fs.writeFileSync(OUT_FILE, "[]\n", "utf8");
+    return;
+  }
+
+  const files = fs
+    .readdirSync(NOTES_DIR)
+    .filter((f) => f.endsWith(".html") && !f.startsWith("_"))
+    .sort();
+
+  const items = files.map((file) => {
+    const fullPath = path.join(NOTES_DIR, file);
+    const html = fs.readFileSync(fullPath, "utf8");
+
+    const title = decodeEntities(
+      extractTag(html, /<title[^>]*>([\s\S]*?)<\/title>/i, file.replace(/\.html$/, ""))
+    );
+    const description = decodeEntities(
+      extractTag(html, /<meta[^>]*name=["']description["'][^>]*content=["']([\s\S]*?)["'][^>]*>/i) ||
+        extractTag(html, /<meta[^>]*content=["']([\s\S]*?)["'][^>]*name=["']description["'][^>]*>/i)
+    );
+    const date =
+      extractTag(html, /<meta[^>]*name=["']date["'][^>]*content=["']([\s\S]*?)["'][^>]*>/i) ||
+      extractTag(html, /<meta[^>]*content=["']([\s\S]*?)["'][^>]*name=["']date["'][^>]*>/i);
+    const rawTags =
+      extractTag(html, /<meta[^>]*name=["']tags["'][^>]*content=["']([\s\S]*?)["'][^>]*>/i) ||
+      extractTag(html, /<meta[^>]*content=["']([\s\S]*?)["'][^>]*name=["']tags["'][^>]*>/i);
+
+    const tags = rawTags
+      ? rawTags
+          .split(",")
+          .map((t) => t.trim())
+          .filter(Boolean)
+      : [];
+
+    return {
+      title,
+      description,
+      date,
+      tags,
+      path: `notes/${file}`,
+    };
+  });
+
+  // Sort newest date first, then alphabetically by title
+  items.sort((a, b) => {
+    if (a.date && b.date && a.date !== b.date) {
+      return b.date.localeCompare(a.date);
+    }
+    if (a.date && !b.date) return -1;
+    if (!a.date && b.date) return 1;
+    return a.title.localeCompare(b.title);
+  });
+
+  fs.writeFileSync(OUT_FILE, JSON.stringify(items, null, 2) + "\n", "utf8");
+  console.log(`Generated notes-index.json with ${items.length} note(s).`);
+}
+
+buildIndex();

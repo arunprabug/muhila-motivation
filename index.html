@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Daily Motivation — Notes</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="index.html">My Daily Motivation</a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn-ghost" type="button">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Notes &amp; Visual Guides</h1>
+      <p>Mobile-friendly HTML notes with tables, infographics, and Mermaid diagrams.</p>
+      <input
+        id="search-input"
+        class="search-bar"
+        type="search"
+        placeholder="Search notes by title, tag, or description..."
+        aria-label="Search notes"
+      />
+    </section>
+
+    <section id="notes-list" class="notes-grid" aria-live="polite"></section>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const listEl = document.getElementById("notes-list");
+      const searchEl = document.getElementById("search-input");
+      let notes = [];
+
+      function render(items) {
+        if (!items.length) {
+          listEl.innerHTML = '<div class="empty-state">No matching notes found.</div>';
+          return;
+        }
+        listEl.innerHTML = items
+          .map((n) => {
+            const tagsHtml = (n.tags || [])
+              .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
+              .join("");
+            const dateHtml = n.date ? `<span>${escapeHtml(n.date)}</span>` : "";
+            return `
+              <a class="note-card" href="${escapeHtml(n.path)}">
+                <div class="note-card-title">${escapeHtml(n.title)}</div>
+                ${n.description ? `<div class="note-card-desc">${escapeHtml(n.description)}</div>` : ""}
+                <div class="note-card-meta">
+                  ${dateHtml}
+                  ${tagsHtml}
+                </div>
+              </a>
+            `;
+          })
+          .join("");
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      try {
+        const res = await fetch("notes-index.json", { cache: "no-store" });
+        notes = await res.json();
+      } catch (err) {
+        listEl.innerHTML =
+          '<div class="empty-state">Could not load <code>notes-index.json</code>. If opening locally via <code>file://</code>, run a local server or view on GitHub Pages.</div>';
+        return;
+      }
+
+      render(notes);
+
+      searchEl.addEventListener("input", () => {
+        const q = searchEl.value.trim().toLowerCase();
+        if (!q) {
+          render(notes);
+          return;
+        }
+        const filtered = notes.filter((n) => {
+          const haystack = [n.title, n.description, ...(n.tags || [])]
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(q);
+        });
+        render(filtered);
+      });
+    });
+  </script>
+</body>
+</html>

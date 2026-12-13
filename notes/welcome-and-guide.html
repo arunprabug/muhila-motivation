@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome &amp; Visual Formatting Guide</title>
+  <meta name="description" content="How your HTML notes work with mobile-friendly typography, horizontal scrolling, tables, infographics, and Mermaid diagrams." />
+  <meta name="date" content="2026-12-13" />
+  <meta name="tags" content="guide, mermaid, formatting" />
+  <link rel="stylesheet" href="../assets/style.css" />
+  <script src="../assets/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand" href="../index.html">&larr; All Notes</a>
+      <div class="header-actions">
+        <button id="theme-toggle" class="btn-ghost" type="button">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="note-article">
+      <h1>Welcome &amp; Visual Formatting Guide</h1>
+      <div class="note-meta">
+        <span>2026-12-13</span>
+        <span class="tag">guide</span>
+        <span class="tag">mermaid</span>
+        <span class="tag">formatting</span>
+      </div>
+
+      <p>
+        This site is built for reading your personal HTML notes comfortably on both
+        <strong>mobile</strong> and <strong>laptop</strong>. Body text scales cleanly, while wide
+        tables, code blocks, and Mermaid diagrams stay at readable font sizes and scroll
+        horizontally on smaller screens.
+      </p>
+
+      <h2>Infographic KPI Cards</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Base Font Size</div>
+          <div class="kpi-value">16–18px</div>
+          <div class="kpi-sub">Fluid scaling across mobile &amp; laptop</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Wide Content</div>
+          <div class="kpi-value">Scroll-X</div>
+          <div class="kpi-sub">Tables &amp; diagrams never squish</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Deployment</div>
+          <div class="kpi-value">Auto</div>
+          <div class="kpi-sub">GitHub Actions updates index &amp; Pages</div>
+        </div>
+      </div>
+
+      <h2>Mermaid Diagram Example</h2>
+      <p>On mobile, swipe horizontally across the diagram below if it is wider than your screen.</p>
+      <pre class="mermaid">
+flowchart LR
+  A[Write HTML Note in notes/] --> B[Push to GitHub main]
+  B --> C[GitHub Action scans notes/*.html]
+  C --> D[Generates notes-index.json]
+  D --> E[Publishes to GitHub Pages]
+  E --> F[Read on Mobile or Laptop]
+      </pre>
+
+      <h2>Wide Table Example</h2>
+      <p>Wide tables automatically get a horizontal scroll container so text remains crisp and readable:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Element</th>
+            <th>Mobile Behavior</th>
+            <th>Laptop Behavior</th>
+            <th>How to Author</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Paragraphs &amp; Lists</td>
+            <td>16px fluid text, 1.7 line-height</td>
+            <td>18px fluid text, 960px max container</td>
+            <td>Standard <code>&lt;p&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;ol&gt;</code></td>
+            <td>No extra classes needed</td>
+          </tr>
+          <tr>
+            <td>Tables</td>
+            <td>Horizontal swipe scroll (<code>.scroll-x</code>)</td>
+            <td>Full width with clean borders</td>
+            <td>Standard <code>&lt;table&gt;</code></td>
+            <td>Auto-wrapped by <code>assets/app.js</code></td>
+          </tr>
+          <tr>
+            <td>Mermaid Diagrams</td>
+            <td>Horizontal swipe scroll (<code>.mermaid-wrap</code>)</td>
+            <td>Centered SVG at readable font size</td>
+            <td><code>&lt;pre class="mermaid"&gt;</code></td>
+            <td>Supports flowcharts, timelines, mindmaps</td>
+          </tr>
+          <tr>
+            <td>Infographic Cards</td>
+            <td>Responsive grid stacking</td>
+            <td>Multi-column KPI row</td>
+            <td><code>.kpi-grid</code> &amp; <code>.kpi-card</code></td>
+            <td>Great for summaries &amp; metrics</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="callout callout-info">
+        <div class="callout-title">Adding a new note</div>
+        Copy <code>notes/_template.html</code> to <code>notes/your-note-name.html</code>, edit the content,
+        and push to <code>main</code>. GitHub Actions automatically rebuilds the home page index and publishes it.
+      </div>
+    </article>
+  </main>
+</body>
+</html>
