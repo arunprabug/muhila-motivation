@@ -245,14 +245,19 @@ code {
   }
 }
 
-/* Tables - keep readable font size and scroll horizontally on mobile */
+/* Tables - readable cards on mobile, clean table on laptop */
 table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.95rem;
-  line-height: 1.5;
+  line-height: 1.55;
   text-align: left;
-  min-width: 520px;
+  margin: 1.25rem 0;
+}
+
+.scroll-x > table {
+  margin: 0;
+  min-width: 600px;
 }
 
 th, td {
@@ -264,11 +269,55 @@ th, td {
 th {
   background: var(--surface-alt);
   font-weight: 600;
-  white-space: nowrap;
 }
 
 tr:last-child td {
   border-bottom: none;
+}
+
+@media (max-width: 640px) {
+  table.mobile-cards {
+    border: none;
+  }
+
+  table.mobile-cards thead {
+    display: none;
+  }
+
+  table.mobile-cards tbody,
+  table.mobile-cards tr,
+  table.mobile-cards td {
+    display: block;
+    width: 100%;
+  }
+
+  table.mobile-cards tr {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-alt);
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.75rem;
+  }
+
+  table.mobile-cards td {
+    border-bottom: 1px solid color-mix(in srgb, var(--border) 60%, transparent);
+    padding: 0.45rem 0;
+  }
+
+  table.mobile-cards td:last-child {
+    border-bottom: none;
+  }
+
+  table.mobile-cards td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 0.15rem;
+  }
 }
 
 /* Code blocks */
@@ -288,7 +337,7 @@ pre:not(.mermaid) {
   border-radius: 0;
 }
 
-/* Mermaid diagrams - keep readable and horizontally scrollable */
+/* Mermaid diagrams - preserve full readable font size and scroll only if wider than viewport */
 .mermaid-wrap {
   width: 100%;
   overflow-x: auto;
@@ -303,13 +352,19 @@ pre:not(.mermaid) {
 .mermaid {
   display: flex;
   justify-content: center;
-  min-width: max-content;
 }
 
 .mermaid svg {
   max-width: none !important;
-  height: auto;
-  font-size: 15px !important;
+  height: auto !important;
+  font-size: 16px !important;
+}
+
+.mermaid svg .nodeLabel,
+.mermaid svg .edgeLabel,
+.mermaid svg text,
+.mermaid svg span {
+  font-size: 16px !important;
 }
 
 /* Infographic helpers */
