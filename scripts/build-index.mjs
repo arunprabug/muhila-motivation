@@ -38,15 +38,21 @@ function buildIndex() {
       extractTag(html, /<title[^>]*>([\s\S]*?)<\/title>/i, file.replace(/\.html$/, ""))
     );
     const description = decodeEntities(
-      extractTag(html, /<meta[^>]*name=["']description["'][^>]*content=["']([\s\S]*?)["'][^>]*>/i) ||
-        extractTag(html, /<meta[^>]*content=["']([\s\S]*?)["'][^>]*name=["']description["'][^>]*>/i)
+      extractTag(html, /<meta[^>]*name=["']description["'][^>]*content="([^"]*)"[^>]*>/i) ||
+        extractTag(html, /<meta[^>]*name=["']description["'][^>]*content='([^']*)'[^>]*>/i) ||
+        extractTag(html, /<meta[^>]*content="([^"]*)"[^>]*name=["']description["'][^>]*>/i) ||
+        extractTag(html, /<meta[^>]*content='([^']*)'[^>]*name=["']description["'][^>]*>/i)
     );
     const date =
-      extractTag(html, /<meta[^>]*name=["']date["'][^>]*content=["']([\s\S]*?)["'][^>]*>/i) ||
-      extractTag(html, /<meta[^>]*content=["']([\s\S]*?)["'][^>]*name=["']date["'][^>]*>/i);
+      extractTag(html, /<meta[^>]*name=["']date["'][^>]*content="([^"]*)"[^>]*>/i) ||
+      extractTag(html, /<meta[^>]*name=["']date["'][^>]*content='([^']*)'[^>]*>/i) ||
+      extractTag(html, /<meta[^>]*content="([^"]*)"[^>]*name=["']date["'][^>]*>/i) ||
+      extractTag(html, /<meta[^>]*content='([^']*)'[^>]*name=["']date["'][^>]*>/i);
     const rawTags =
-      extractTag(html, /<meta[^>]*name=["']tags["'][^>]*content=["']([\s\S]*?)["'][^>]*>/i) ||
-      extractTag(html, /<meta[^>]*content=["']([\s\S]*?)["'][^>]*name=["']tags["'][^>]*>/i);
+      extractTag(html, /<meta[^>]*name=["']tags["'][^>]*content="([^"]*)"[^>]*>/i) ||
+      extractTag(html, /<meta[^>]*name=["']tags["'][^>]*content='([^']*)'[^>]*>/i) ||
+      extractTag(html, /<meta[^>]*content="([^"]*)"[^>]*name=["']tags["'][^>]*>/i) ||
+      extractTag(html, /<meta[^>]*content='([^']*)'[^>]*name=["']tags["'][^>]*>/i);
 
     const tags = rawTags
       ? rawTags
